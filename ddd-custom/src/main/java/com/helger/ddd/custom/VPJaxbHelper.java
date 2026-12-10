@@ -36,7 +36,7 @@ import com.helger.ddd.model.jaxb.vp1.ValueProvidersType;
  * Internal helper to navigate the JAXB value provider tree.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 @Immutable
 final class VPJaxbHelper

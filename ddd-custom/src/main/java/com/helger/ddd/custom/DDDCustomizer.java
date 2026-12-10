@@ -55,7 +55,7 @@ import com.helger.io.resource.IReadableResource;
  * consistency checks apply to the final state.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 @NotThreadSafe
 public final class DDDCustomizer

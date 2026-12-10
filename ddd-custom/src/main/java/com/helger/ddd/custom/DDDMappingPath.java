@@ -40,7 +40,7 @@ import com.helger.ddd.model.EDDDSourceField;
  * path.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 @Immutable
 public final class DDDMappingPath

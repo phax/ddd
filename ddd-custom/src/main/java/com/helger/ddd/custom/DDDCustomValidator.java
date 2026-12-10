@@ -47,7 +47,7 @@ import com.helger.io.resource.IReadableResource;
  * and, where applicable, the condition path.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 @NotThreadSafe
 public class DDDCustomValidator

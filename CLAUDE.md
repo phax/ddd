@@ -27,7 +27,7 @@ mvn test -pl ddd -Dtest=DocumentDetailsDeterminatorTest
 mvn test -pl ddd -Dtest=DocumentDetailsDeterminatorTest#testFindDocumentDetails
 ```
 
-Requires **Java 17+**. CI tests on Java 17, 21, and 25.
+Requires **Java 21+** (`java.version` in the aggregator POM). CI tests on Java 21 and 25.
 
 The build runs `forbiddenapis` (against `ph-forbidden-apis-1.1.1`) — using a banned Java 9+ signature will fail the build, not just emit a warning.
 

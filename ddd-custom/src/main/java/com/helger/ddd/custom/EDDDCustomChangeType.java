@@ -20,7 +20,7 @@ package com.helger.ddd.custom;
  * The kind of change that a customization made to the base.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 public enum EDDDCustomChangeType
 {

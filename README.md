@@ -165,7 +165,7 @@ Afterwards, the default list and the newly read syntax list can be merged via `D
 
 Please note that when merging syntax lists, each syntax must be unique. There is no overwriting, just adding of syntaxes.
 
-To also replace or remove built-in syntaxes, use the `ddd-custom` module (since v0.9.5) - see [Customisation with ddd-custom](#customisation-with-ddd-custom).
+To also replace or remove built-in syntaxes, use the `ddd-custom` module (since v1.0.0) - see [Customisation with ddd-custom](#customisation-with-ddd-custom).
 
 # Value Providers
 
@@ -198,11 +198,11 @@ Please note that when merging value provider lists, the lists are woven into eac
   However, specific profiles existing in one list cannot be overwritten by the other list.
   The lists can only extend each other.
 
-To also override or remove built-in value providers, use the `ddd-custom` module (since v0.9.5) - see [Customisation with ddd-custom](#customisation-with-ddd-custom).
+To also override or remove built-in value providers, use the `ddd-custom` module (since v1.0.0) - see [Customisation with ddd-custom](#customisation-with-ddd-custom).
 
 # Customisation with ddd-custom
 
-The module `com.helger:ddd-custom` (since v0.9.5) maintains, validates and applies your own syntax list and value provider list.
+The module `com.helger:ddd-custom` (since v1.0.0) maintains, validates and applies your own syntax list and value provider list.
 The custom files use exactly the format of the built-in `ddd/syntaxes.xml` and `ddd/value-providers.xml` (the same 1.1 XML Schemas), so anything copied from the built-in files works as is.
 Either file may be left out.
 
@@ -271,7 +271,7 @@ Use `ddd` if you need to determine a `DocumentDetails` object from an XML payloa
 </dependency>
 ```
 
-Use `ddd-custom` (since v0.9.5) if you need to maintain your own syntaxes or value providers, including overriding or removing built-in ones - it contains `ddd` as a transitive dependency.
+Use `ddd-custom` (since v1.0.0) if you need to maintain your own syntaxes or value providers, including overriding or removing built-in ones - it contains `ddd` as a transitive dependency.
 
 Alternatively use the following code in your `dependencyManagement` section to use it as a BOM (since v0.9.4):
 
@@ -287,7 +287,8 @@ Alternatively use the following code in your `dependencyManagement` section to u
 
 # News and noteworthy
 
-v0.9.5 - work in progress
+v1.0.0 - work in progress
+* Requires Java 21 as the minimum version
 * Fixed `DocumentDetails.equals (null)` throwing a `NullPointerException`
 * The XPath factory creation now falls back to the default JAXP factory on any `Throwable` when instantiating Saxon
 * `DDDDocumentUnwrapperXHE` now also checks the namespace URI of the `Payloads`, `Payload` and `PayloadContent` elements

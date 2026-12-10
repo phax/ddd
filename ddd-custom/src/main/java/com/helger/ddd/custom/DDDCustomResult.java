@@ -40,7 +40,7 @@ import com.helger.io.resource.IWritableResource;
  * provider list, and a report of what was changed compared to the base.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 @Immutable
 public final class DDDCustomResult

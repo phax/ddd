@@ -39,7 +39,7 @@ import com.helger.ddd.model.EDDDDeterminedField;
  * values and flags at its end. This is the "row view" over the value provider tree.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 @Immutable
 public final class DDDMappingRow

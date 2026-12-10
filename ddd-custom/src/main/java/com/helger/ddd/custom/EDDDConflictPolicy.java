@@ -20,7 +20,7 @@ package com.helger.ddd.custom;
  * Defines what happens if a custom entry collides with an entry of the base.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 public enum EDDDConflictPolicy
 {

@@ -55,7 +55,7 @@ import com.helger.io.resource.IWritableResource;
  * retained when writing.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 @NotThreadSafe
 public class DDDValueProviderListEditor

@@ -44,7 +44,7 @@ import com.helger.io.resource.IReadableResource;
  * Only file based resources (where <code>getAsFile ()</code> returns a file) are watched.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 @ThreadSafe
 public class DDDCustomDeterminatorProvider

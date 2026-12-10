@@ -25,7 +25,7 @@
     <version>3.2.0</version>
   </parent>
   <artifactId>ddd-parent-pom</artifactId>
-  <version>0.9.5-SNAPSHOT</version>
+  <version>1.0.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>ddd-parent-pom</name>
   <description>Base POM to build the Document Details Determinator library</description>
@@ -62,6 +62,8 @@
   </developers>
   
   <properties>
+    <java.version>21</java.version>
+    
     <jaxb-plugin.group>org.jvnet.jaxb</jaxb-plugin.group>
     <jaxb-plugin.artifact>jaxb-maven-plugin</jaxb-plugin.artifact>
     <jaxb-plugin.version>4.0.16</jaxb-plugin.version>

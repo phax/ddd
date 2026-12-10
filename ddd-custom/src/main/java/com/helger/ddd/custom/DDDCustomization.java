@@ -36,7 +36,7 @@ import com.helger.io.resource.IReadableResource;
  * Both custom files use the existing DDD 1.1 XML Schemas unchanged.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 @NotThreadSafe
 public class DDDCustomization

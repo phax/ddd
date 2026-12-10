@@ -20,7 +20,7 @@ package com.helger.ddd.custom;
  * Defines what a customization is applied to, if no explicit base resource is provided.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 public enum EDDDCustomBase
 {

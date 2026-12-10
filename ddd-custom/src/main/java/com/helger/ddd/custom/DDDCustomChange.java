@@ -27,7 +27,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * A single change that a customization made to the base, as part of {@link DDDCustomResult}.
  *
  * @author Philip Helger
- * @since 0.9.5
+ * @since 1.0.0
  */
 @Immutable
 public final class DDDCustomChange

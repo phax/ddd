@@ -595,7 +595,6 @@ public final class DocumentDetailsDeterminator
       case RECEIVER_ID_VALUE -> sReceiverIDValue;
       case RECEIVER_NAME -> sReceiverName;
       case RECEIVER_COUNTRY_CODE -> sReceiverCountryCode;
-      default -> throw new IllegalArgumentException ("Unsupported field " + field);
     });
 
     // Target value setter
@@ -607,13 +606,15 @@ public final class DocumentDetailsDeterminator
     for (final var aEntry : aDeterminedMatches)
     {
       final String sNewValue = aEntry.getValue ();
+      // "case null" makes this an enhanced switch statement, so the compiler checks that all
+      // determined fields are handled
       switch (aEntry.getKey ())
       {
         case PROCESS_ID -> sProcessID = sNewValue;
         case SYNTAX_VERSION -> sSyntaxVersion = sNewValue;
         case VESID -> sVESID = sNewValue;
         case PROFILE_NAME -> sProfileName = sNewValue;
-        default -> throw new IllegalStateException ("The field " + aEntry.getKey () + " is unknown");
+        case null -> throw new IllegalStateException ("The determined field is null");
       }
     }
 

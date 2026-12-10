@@ -289,6 +289,7 @@ Alternatively use the following code in your `dependencyManagement` section to u
 
 v1.0.0 - work in progress
 * Requires Java 21 as the minimum version
+* The switches over `EDDDSourceField` and `EDDDDeterminedField` in `DocumentDetailsDeterminator` are now checked for completeness by the compiler
 * Fixed `DocumentDetails.equals (null)` throwing a `NullPointerException`
 * The XPath factory creation now falls back to the default JAXP factory on any `Throwable` when instantiating Saxon
 * `DDDDocumentUnwrapperXHE` now also checks the namespace URI of the `Payloads`, `Payload` and `PayloadContent` elements

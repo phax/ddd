@@ -164,7 +164,7 @@ public final class DDDValueProviderListEditorTest
     assertTrue (aEditor.removeRow (_ehfOrderPath (EHF_PROCESS_09)).isChanged ());
     final VPSyntaxType aSyntax = VPJaxbHelper.findSyntax (aEditor.getJaxb (), "ubl2-order");
     assertNotNull (aSyntax);
-    assertNull (VPJaxbHelper.findIf (aSyntax.getSelect ().get (0), EHF_ORDER));
+    assertNull (VPJaxbHelper.findIf (aSyntax.getSelect ().getFirst (), EHF_ORDER));
 
     // Removing all rows of a syntax prunes the syntax
     for (final DDDMappingRow aRow : aEditor.getAllRowsOfSyntax ("ubl2-order"))

@@ -33,17 +33,20 @@ The build runs `forbiddenapis` (against `ph-forbidden-apis-1.1.1`) — using a b
 
 ## Architecture
 
-This is a multi-module Maven project. The aggregator is `com.helger:ddd-parent-pom` (parent: `com.helger:parent-pom`) and it has three modules:
+This is a multi-module Maven project. The aggregator is `com.helger:ddd-parent-pom` (parent: `com.helger:parent-pom`) and it has four modules:
 
 | Module | Artifact | Contains | Depends on |
 |--------|----------|----------|------------|
-| `ddd-bom` | `com.helger:ddd-bom` | BOM (`dependencyManagement` only) for `ddd-model` and `ddd`, at `${project.version}` | - |
+| `ddd-bom` | `com.helger:ddd-bom` | BOM (`dependencyManagement` only) for `ddd-model`, `ddd` and `ddd-custom`, at `${project.version}` | - |
 | `ddd-model` | `com.helger:ddd-model` | `DocumentDetails`, `DocumentDetailsJsonHelper`, `DocumentDetailsXMLHelper` | `ph-xml`, `ph-json`, `edelivery-id` |
 | `ddd` | `com.helger:ddd` | `DocumentDetailsDeterminator`, `DDDVersion`, `IDDDDocumentUnwrapper`, `model/`, `unwrap/`, all data files and the JAXB build | `ddd-model`, `ph-jaxb`, `ph-jaxb-adapter`, `peppol-id` |
+| `ddd-custom` | `com.helger:ddd-custom` | Package `com.helger.ddd.custom`: `DDDCustomization`, `DDDCustomizer`, `DDDCustomValidator`, `DDDCustomResult`, the two list editors, `DDDMappingPath`/`DDDMappingRow`, `DDDCustomDeterminatorProvider` | `ddd` (phive only in test scope) |
 
 The value object `DocumentDetails` and the two serialization helpers live in `ddd-model`, so consumers that only carry or deserialize a determination result do not need `peppol-id` or the JAXB machinery. Both modules use the package `com.helger.ddd` — this is an accepted split package; the project ships no OSGi headers, no `Automatic-Module-Name` and no `module-info`.
 
 `com.helger:ddd` keeps its coordinates and depends on `ddd-model`, so existing consumers need no POM change.
+
+`ddd-custom` applies user-maintained syntax and value provider files (same 1.1 XSDs, no own XSD, no xjc) to a base. It merges on the generated JAXB trees and then calls the existing `createFromJaxb` methods, so it needs no change in `ddd`. The conflict policy `FAIL` must stay equivalent to `createMergedSyntaxList` / `createMergedValueProviderList` (`DDDCustomizerTest#testFailEqualsCreateMerged`). `DDDCustomRegressionTest` reads the `ddd` test files by the relative path `../ddd/src/test/resources/external`.
 
 ### Key classes
 
@@ -53,6 +56,7 @@ The value object `DocumentDetails` and the two serialization helpers live in `dd
 | `DocumentDetails` | `ddd-model` | Immutable result: syntax ID, source fields, determined fields, flags |
 | `DDDSyntaxList` / `DDDSyntax` | `ddd` | Registry of supported XML syntaxes; each syntax maps namespace+root element to XPath expressions for field extraction |
 | `DDDValueProviderList` / `DDDValueProviderPerSyntax` | `ddd` | Rule engine that derives VESID/ProcessID/ProfileName from extracted source field values |
+| `DDDCustomizer` / `DDDCustomValidator` | `ddd-custom` | Apply / validate a `DDDCustomization` (custom files, base, conflict policy `FAIL` or `CUSTOM_WINS`, removals) |
 | `EDDDSourceField` | `ddd` | Enum of extractable fields (CustomizationID, ProcessID, SenderIDScheme, etc.) |
 | `EDDDDeterminedField` | `ddd` | Enum of derived fields (VESID, ProcessID, SyntaxVersion, ProfileName) |
 | `DocumentDetailsXMLHelper` / `DocumentDetailsJsonHelper` | `ddd-model` | Serialization to/from XML and JSON |

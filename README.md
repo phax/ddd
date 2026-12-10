@@ -165,6 +165,8 @@ Afterwards, the default list and the newly read syntax list can be merged via `D
 
 Please note that when merging syntax lists, each syntax must be unique. There is no overwriting, just adding of syntaxes.
 
+To also replace or remove built-in syntaxes, use the `ddd-custom` module (since v0.9.5) - see [Customisation with ddd-custom](#customisation-with-ddd-custom).
+
 # Value Providers
 
 The DDD Value Providers determines the specific "profile" or "subsets" of a syntax, based on one or more specific values.
@@ -196,9 +198,50 @@ Please note that when merging value provider lists, the lists are woven into eac
   However, specific profiles existing in one list cannot be overwritten by the other list.
   The lists can only extend each other.
 
+To also override or remove built-in value providers, use the `ddd-custom` module (since v0.9.5) - see [Customisation with ddd-custom](#customisation-with-ddd-custom).
+
+# Customisation with ddd-custom
+
+The module `com.helger:ddd-custom` (since v0.9.5) maintains, validates and applies your own syntax list and value provider list.
+The custom files use exactly the format of the built-in `ddd/syntaxes.xml` and `ddd/value-providers.xml` (the same 1.1 XML Schemas), so anything copied from the built-in files works as is.
+Either file may be left out.
+
+```java
+final DDDCustomization aCustom = new DDDCustomization ()
+    .setSyntaxResource (new FileSystemResource ("conf/custom-syntaxes.xml"))
+    .setValueProviderResource (new FileSystemResource ("conf/custom-value-providers.xml"))
+    .setConflictPolicy (EDDDConflictPolicy.CUSTOM_WINS)
+    .removeSyntax ("zugferd1");
+
+// Optional: check before use - all messages name the file, the syntax ID and the condition path
+final ErrorList aErrors = new DDDCustomValidator ().validate (aCustom);
+
+// Base defaults to the built-in lists
+final DDDCustomResult aRes = DDDCustomizer.apply (aCustom);
+final DocumentDetailsDeterminator aDDD = new DocumentDetailsDeterminator (aRes.getSyntaxList (),
+                                                                          aRes.getValueProviderList ());
+```
+
+| Intent | How |
+|--------|-----|
+| Add a syntax | New `syntax` ID in the custom syntax file |
+| Replace a built-in syntax | Same ID in the custom file + `CUSTOM_WINS`; the whole `syntax` element is replaced |
+| Add a mapping | New `select`/`if` path in the custom value provider file |
+| Override a built-in mapping | Same path + `CUSTOM_WINS`; listed `set` values win, unlisted values are kept, flags are united |
+| Remove a syntax or mapping | `DDDCustomization.removeSyntax (id)` / `removeMapping (DDDMappingPath)` - the XML Schemas cannot express removal |
+| Use only the custom files | `setBase (EDDDCustomBase.NONE)` |
+| Layer several customizations | `setBaseSyntaxResource` / `setBaseValueProviderResource` with the output of `DDDCustomResult.writeEffective` |
+
+Under the default conflict policy `FAIL`, the result is the same as with `createMergedSyntaxList` and `createMergedValueProviderList`.
+Because flags are always united, a built-in flag can only be dropped by removing the mapping and adding it again.
+
+Further classes:
+* `DDDSyntaxListEditor` and `DDDValueProviderListEditor` read, edit and write the files on the generated JAXB classes. The value provider editor offers a flat "mapping row" view (`DDDMappingRow`, `DDDMappingPath`) over the `select`/`if` tree. XML comments are not kept when writing.
+* `DDDCustomDeterminatorProvider` holds a `DocumentDetailsDeterminator` and rebuilds it when a custom file changes. The application calls `checkForChanges ()` from its own scheduler; on errors the last good determinator stays active.
+
 # Maven usage
 
-This project consists of two artifacts and a BOM.
+This project consists of three artifacts and a BOM.
 Add the following to your `pom.xml` to use them, replacing `x.y.z` with the latest version:
 
 ```xml
@@ -219,6 +262,16 @@ Add the following to your `pom.xml` to use them, replacing `x.y.z` with the late
 
 Use `ddd-model` if you only need to carry or deserialize a `DocumentDetails` object that was determined elsewhere.
 Use `ddd` if you need to determine a `DocumentDetails` object from an XML payload - it contains `ddd-model` as a transitive dependency.
+
+```xml
+<dependency>
+  <groupId>com.helger</groupId>
+  <artifactId>ddd-custom</artifactId>
+  <version>x.y.z</version>
+</dependency>
+```
+
+Use `ddd-custom` (since v0.9.5) if you need to maintain your own syntaxes or value providers, including overriding or removing built-in ones - it contains `ddd` as a transitive dependency.
 
 Alternatively use the following code in your `dependencyManagement` section to use it as a BOM (since v0.9.4):
 
@@ -244,6 +297,7 @@ v0.9.5 - work in progress
 * `DDDGetterXPath` now returns the text content of a selected element without child elements, and reports an error for an element with child elements (previously `null` was returned for all elements)
 * The top-level selects of `DDDValueProviderPerSyntax` are now sorted by source field, making the evaluation order deterministic
 * `DocumentDetails` is now annotated as `@NotThreadSafe` instead of `@Immutable`, because `flags ()` and `wrappers ()` expose the mutable internal collections
+* Added the new module `ddd-custom` to maintain, validate and apply custom syntax lists and value provider lists in the existing file formats, including overriding (conflict policy `CUSTOM_WINS`) and removing built-in entries, editors with a flat mapping row view, and an optional reloading `DocumentDetailsDeterminator` holder
 
 v0.9.4 - 2026-11-15
 * Added the new module `ddd-bom` as a Maven BOM (Bill of Materials) for all ddd artifacts

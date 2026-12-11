@@ -66,6 +66,11 @@ public class DDDCustomization
   }
 
   /**
+   * Set the custom syntax list. Security note: a syntax list is trusted code. Its XPath expressions
+   * are evaluated as they are and, when Saxon is used, can read local files and URLs (e.g. via
+   * <code>doc</code> or <code>unparsed-text</code>). Never use a syntax list from an untrusted
+   * source.
+   *
    * @param aRes
    *        The custom syntax list resource. May be <code>null</code>.
    * @return this for chaining

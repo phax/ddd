@@ -61,7 +61,8 @@ public class DDDDocumentUnwrapperXHE implements IDDDDocumentUnwrapper
   {
     for (Node aChild = aParent.getFirstChild (); aChild != null; aChild = aChild.getNextSibling ())
       if (aChild instanceof final Element aChildElement)
-        if (sNamespaceURI.equals (aChildElement.getNamespaceURI ()) && sLocalName.equals (aChildElement.getLocalName ()))
+        if (sNamespaceURI.equals (aChildElement.getNamespaceURI ()) &&
+            sLocalName.equals (aChildElement.getLocalName ()))
           return aChildElement;
     return null;
   }

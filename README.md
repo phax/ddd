@@ -167,6 +167,11 @@ Please note that when merging syntax lists, each syntax must be unique. There is
 
 To also replace or remove built-in syntaxes, use the `ddd-custom` module (since v1.0.0) - see [Customisation with ddd-custom](#customisation-with-ddd-custom).
 
+**Security note:** a syntax file is trusted code, not data.
+The XPath expressions it contains are evaluated as they are, and when Saxon is on the class path (DDD prefers it, and phive brings it in) they can use XPath functions such as `doc` and `unparsed-text`.
+That means a syntax file can read local files or request URLs, and the values read end up in the resulting `DocumentDetails`.
+Only load syntax files from sources that you trust as much as your application code, and never accept them from end users.
+
 # Value Providers
 
 The DDD Value Providers determines the specific "profile" or "subsets" of a syntax, based on one or more specific values.
@@ -205,6 +210,8 @@ To also override or remove built-in value providers, use the `ddd-custom` module
 The module `com.helger:ddd-custom` (since v1.0.0) maintains, validates and applies your own syntax list and value provider list.
 The custom files use exactly the format of the built-in `ddd/syntaxes.xml` and `ddd/value-providers.xml` (the same 1.1 XML Schemas), so anything copied from the built-in files works as is.
 Either file may be left out.
+
+The custom syntax file is trusted code - see the security note in [Adding custom syntaxes](#adding-custom-syntaxes).
 
 ```java
 final DDDCustomization aCustom = new DDDCustomization ()
@@ -287,9 +294,10 @@ Alternatively use the following code in your `dependencyManagement` section to u
 
 # News and noteworthy
 
-v1.0.0 - work in progress
+v1.0.0 - 2026-12-11
 * Requires Java 21 as the minimum version
 * The switches over `EDDDSourceField` and `EDDDDeterminedField` in `DocumentDetailsDeterminator` are now checked for completeness by the compiler
+* Documented that syntax files are trusted code, because their XPath expressions can read local files and URLs when Saxon is used
 * Fixed `DocumentDetails.equals (null)` throwing a `NullPointerException`
 * The XPath factory creation now falls back to the default JAXP factory on any `Throwable` when instantiating Saxon
 * `DDDDocumentUnwrapperXHE` now also checks the namespace URI of the `Payloads`, `Payload` and `PayloadContent` elements

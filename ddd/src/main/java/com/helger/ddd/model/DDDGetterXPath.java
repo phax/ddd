@@ -59,8 +59,8 @@ public class DDDGetterXPath implements IDDDGetter
     // Compile once in the constructor
     try
     {
-      m_aXPathExpr = XPathHelper.XPATH_FACTORY_LOCK.lockedGetThrowing ( () -> XPathHelper.XPATH_FACTORY.newXPath ()
-                                                                                                    .compile (sXPath));
+      m_aXPathExpr = XPathHelper.XPATH_FACTORY_LOCK.lockedGetThrowing (() -> XPathHelper.XPATH_FACTORY.newXPath ()
+                                                                                                      .compile (sXPath));
     }
     catch (final XPathExpressionException ex)
     {
@@ -81,9 +81,10 @@ public class DDDGetterXPath implements IDDDGetter
   }
 
   @Nullable
-  private Object _evaluate (@NonNull final Node aSourceNode, @NonNull final QName aReturnType) throws XPathExpressionException
+  private Object _evaluate (@NonNull final Node aSourceNode,
+                            @NonNull final QName aReturnType) throws XPathExpressionException
   {
-    return m_aLock.lockedGetThrowing ( () -> m_aXPathExpr.evaluate (aSourceNode, aReturnType));
+    return m_aLock.lockedGetThrowing (() -> m_aXPathExpr.evaluate (aSourceNode, aReturnType));
   }
 
   @Nullable

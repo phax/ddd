@@ -153,7 +153,10 @@ public class DDDSyntaxList
 
   /**
    * Create a new {@link DDDSyntaxList} object from the internal XML representation. This is
-   * primarily used to read the {@link #DEFAULT_SYNTAX_LIST_RES} into memory.
+   * primarily used to read the {@link #DEFAULT_SYNTAX_LIST_RES} into memory.<br>
+   * Security note: a syntax list is trusted code. Its XPath expressions are evaluated as they are
+   * and, when Saxon is used, can read local files and URLs (e.g. via <code>doc</code> or
+   * <code>unparsed-text</code>). Never read a syntax list from an untrusted source.
    *
    * @param aRes
    *        The resource to read. Must not be <code>null</code>.

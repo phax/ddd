@@ -294,6 +294,11 @@ Alternatively use the following code in your `dependencyManagement` section to u
 
 # News and noteworthy
 
+v1.0.1 - work in progress
+* Requires at least ph-commons 12.9.2
+* Added the public constants `DDDVersion.BUILD_VERSION` and `DDDVersion.BUILD_TIMESTAMP`. The methods `DDDVersion.getVersionNumber ()` and `DDDVersion.getBuildTimestamp ()` are deprecated for removal
+* `DDDVersion` now reads the version via `BuildVersionInfo` from ph-commons 12.9.2
+
 v1.0.0 - 2026-12-11
 * Requires Java 21 as the minimum version
 * The switches over `EDDDSourceField` and `EDDDDeterminedField` in `DocumentDetailsDeterminator` are now checked for completeness by the compiler

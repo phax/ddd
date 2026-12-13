@@ -20,9 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.exception.InitializationException;
-import com.helger.base.rt.NonBlockingProperties;
-import com.helger.base.rt.PropertiesHelper;
-import com.helger.io.resource.ClassPathResource;
+import com.helger.base.version.BuildVersionInfo;
 
 /**
  * DDD version constants
@@ -34,23 +32,29 @@ public final class DDDVersion
 {
   public static final String DDD_VERSION_FILENAME = "ddd-version.properties";
 
-  private static final String VERSION_NUMBER;
-  private static final String TIMESTAMP;
+  /**
+   * The version number of DDD read from the internal properties file. Never <code>null</code>.
+   *
+   * @since 1.0.1
+   */
+  public static final String BUILD_VERSION;
+  /**
+   * The build timestamp of DDD read from the internal properties file. Never <code>null</code>.
+   *
+   * @since 1.0.1
+   */
+  public static final String BUILD_TIMESTAMP;
 
   static
   {
-    // Read version number
-    final NonBlockingProperties aVersionProps = PropertiesHelper.loadProperties (ClassPathResource.getInputStream (DDD_VERSION_FILENAME,
-                                                                                                                   DDDVersion.class.getClassLoader ()));
-    if (aVersionProps == null)
-      throw new InitializationException ("Failed to read DDD version properties");
+    final BuildVersionInfo aInfo = BuildVersionInfo.readFromClassPath (DDDVersion.class, DDD_VERSION_FILENAME);
 
-    VERSION_NUMBER = aVersionProps.get ("version");
-    if (VERSION_NUMBER == null)
+    BUILD_VERSION = aInfo.getVersion ();
+    if (BuildVersionInfo.UNDEFINED.equals (BUILD_VERSION))
       throw new InitializationException ("Error determining DDD version number!");
 
-    TIMESTAMP = aVersionProps.get ("timestamp");
-    if (TIMESTAMP == null)
+    BUILD_TIMESTAMP = aInfo.getTimestamp ();
+    if (BuildVersionInfo.UNDEFINED.equals (BUILD_TIMESTAMP))
       throw new InitializationException ("Error determining DDD build timestamp!");
   }
 
@@ -60,20 +64,24 @@ public final class DDDVersion
   /**
    * @return The version number of DDD read from the internal properties file. Never
    *         <code>null</code>.
+   * @deprecated Use {@link #BUILD_VERSION} instead
    */
   @NonNull
+  @Deprecated (forRemoval = true, since = "1.0.1")
   public static String getVersionNumber ()
   {
-    return VERSION_NUMBER;
+    return BUILD_VERSION;
   }
 
   /**
    * @return The build timestamp of DDD read from the internal properties file. Never
    *         <code>null</code>.
+   * @deprecated Use {@link #BUILD_TIMESTAMP} instead
    */
   @NonNull
+  @Deprecated (forRemoval = true, since = "1.0.1")
   public static String getBuildTimestamp ()
   {
-    return TIMESTAMP;
+    return BUILD_TIMESTAMP;
   }
 }

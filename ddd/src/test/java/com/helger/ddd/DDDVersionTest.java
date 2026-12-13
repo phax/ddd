@@ -16,6 +16,8 @@
  */
 package com.helger.ddd;
 
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 
 import org.junit.Test;
@@ -30,7 +32,11 @@ public final class DDDVersionTest
   @Test
   public void testBasic () throws Exception
   {
-    assertNotNull (DDDVersion.getVersionNumber ());
-    assertNotNull (DDDVersion.getBuildTimestamp ());
+    assertNotNull (DDDVersion.BUILD_VERSION);
+    assertNotEquals ("undefined", DDDVersion.BUILD_VERSION);
+    assertFalse (DDDVersion.BUILD_VERSION.contains ("${"));
+    assertNotNull (DDDVersion.BUILD_TIMESTAMP);
+    assertNotEquals ("undefined", DDDVersion.BUILD_TIMESTAMP);
+    assertFalse (DDDVersion.BUILD_TIMESTAMP.contains ("${"));
   }
 }
